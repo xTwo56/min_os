@@ -32,7 +32,7 @@ fn kernel_main(boot_info: &'static BootInfo) -> ! {
     test_main();
 
     let mut executor = Executor::new();
-    executor.spawn(Task::new(example_task()));
+    executor.spawn(Task::new(print_startup_message()));
     executor.spawn(Task::new(keyboard::print_keypresses()));
     executor.run();
 }
@@ -45,13 +45,8 @@ fn panic(info: &PanicInfo) -> ! {
     min_os::hlt_loop();
 }
 
-async fn async_number() -> u32 {
-    42
-}
-
-async fn example_task() {
-    let number = async_number().await;
-    println!("async number: {}", number);
+async fn print_startup_message() {
+    println!("we asyncin, let that");
 }
 
 #[cfg(test)]
